@@ -1,0 +1,104 @@
+{
+  "rows": 170359,
+  "label_mismatches": 0,
+  "split_rows": {
+    "train": 136286,
+    "val": 17034,
+    "test": 17039
+  },
+  "identical_timestamp_and_token_rows": 0,
+  "context_gt_4096": 21709,
+  "prompt_plus_output_gt_4096": 22743,
+  "baselines_test": {
+    "majority": {
+      "accuracy": 58.75,
+      "recall": {
+        "small": 0.0,
+        "medium": 0.0,
+        "large": 100.0
+      },
+      "precision": {
+        "small": 0.0,
+        "medium": 0.0,
+        "large": 58.8
+      },
+      "confusion_true_by_pred": [
+        [
+          0,
+          0,
+          1162
+        ],
+        [
+          0,
+          0,
+          5866
+        ],
+        [
+          0,
+          0,
+          10011
+        ]
+      ]
+    },
+    "context_threshold": {
+      "accuracy": 99.17,
+      "recall": {
+        "small": 100.0,
+        "medium": 98.1,
+        "large": 99.7
+      },
+      "precision": {
+        "small": 90.4,
+        "medium": 99.7,
+        "large": 100.0
+      },
+      "confusion_true_by_pred": [
+        [
+          1162,
+          0,
+          0
+        ],
+        [
+          114,
+          5752,
+          0
+        ],
+        [
+          10,
+          18,
+          9983
+        ]
+      ]
+    },
+    "logistic_regression": {
+      "accuracy": 98.16,
+      "recall": {
+        "small": 86.6,
+        "medium": 97.7,
+        "large": 99.7
+      },
+      "precision": {
+        "small": 90.7,
+        "medium": 97.1,
+        "large": 99.6
+      },
+      "confusion_true_by_pred": [
+        [
+          1006,
+          156,
+          0
+        ],
+        [
+          93,
+          5734,
+          39
+        ],
+        [
+          10,
+          16,
+          9985
+        ]
+      ]
+    }
+  }
+}
