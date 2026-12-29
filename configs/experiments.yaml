@@ -1,0 +1,52 @@
+project: "abera-chen-repro"
+repro_seeds: [0, 1, 2, 3, 4]
+calibration_modes: ["paper_calibrated", "hardware_calibrated"]
+
+data:
+  raw_dir: "data/raw/azure"
+  processed_dir: "data/processed"
+  sample_rows_verified: 170359
+  split_rows_verified: { train: 136286, val: 17034, test: 17039 }
+  series: ["combined", "code", "conv"]
+  combined_overlap_utc: ["2024-05-12 00:00:00+00:00", "2024-05-16 23:30:00+00:00"]
+  bin_minutes: 30
+  context_cap_variants: [null, 4096]   # Run class-mix check with and without cap
+
+profiling:
+  window_minutes: 5
+  token_levels_count: 5
+  repeats_table_iv_analogue: 3
+  repeats_live_dvfs: 5
+  warmup_enabled: true
+  nvml_sample_hz: 1
+
+simulation:
+  horizon_hours: 24
+  trace_day: null               # TBD (pick 1 representative day from overlap)
+  rack_density_scenarios: ["low", "medium", "high"]
+  tp_sensitivity_sweep_pct: [-15, 0, 15]
+  control_periods_s: [30, 60]   # Tests Table IX (30 s) vs. Sec. IV text (60 s)
+  sensitivity_perturbation:
+    overest_window: ["03:00", "04:00"]
+    overest_factor: 2.0
+    underest_window: ["21:00", "22:00"]
+    underest_factor: 0.5
+    misclassification_rate: 0.09
+    p99_underest_recovery_hours: 1
+
+baselines:
+  - "static_single_pool"
+  - "dynamollm_lookalike"       # Labelled look-alike, not original system
+  - "adapted_tapas_lookalike"   # 2x TP2 + 1x TP4 fixed pools, look-alike
+  - "proposed_hierarchical"
+
+ablation_7b_fp8:
+  - "proposed_full"
+  - "pool_control_only"
+  - "instance_control_only"
+  - "low_frequency_baseline"
+
+extensions_optional:
+  agentic_sessions_sim_only: false
+  agentic_llm_supervisor: false
+  ci_level: 0.95

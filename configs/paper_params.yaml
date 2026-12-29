@@ -1,0 +1,129 @@
+# Source: N. B. Abera and Y. Chen, IEEE TCC (DOI: 10.1109/TCC.2026.3746242)
+# Flag values: "printed" | "assumed" | "missing"
+
+paper:
+  title: "Coordinated Cooling and Compute Management for AI Datacenters"
+  authors: ["N. B. Abera", "Y. Chen"]
+  doi: "10.1109/TCC.2026.3746242"
+  venue: "IEEE Transactions on Cloud Computing"
+  year: 2026
+
+gpu_power_model_eq10: # Table I (V100 & A100 telemetry)
+  f_ref_mhz: { value: 1200, unit: "MHz", flag: "printed" }
+  a0: { value: 138.866, unit: "W", flag: "printed" }
+  a1: { value: 50.556, unit: "W", flag: "printed" }
+  a2: { value: 0.07613, unit: "W/MHz", flag: "printed" }
+  a3: { value: 0.13060, unit: "W/MHz", flag: "printed" }
+  validation_table_ii:
+    rmse: { value: 8.358, unit: "W", flag: "printed" }
+    mae:  { value: 6.523, unit: "W", flag: "printed" }
+
+gpu_temp_model_eq11: # Table I
+  beta0: { value: 0.0395, unit: "s^-1", flag: "printed" }
+  beta1: { value: 0.001579, unit: "degC/(W*s)", flag: "printed" }
+  gamma: { value: 0.684887, unit: "degC/s", flag: "printed" }
+  validation_table_ii:
+    rmse: { value: 1.51, unit: "degC", flag: "printed" }
+    mae:  { value: 1.01, unit: "degC", flag: "printed" }
+
+fan_power_model_eq8: # Table I (adopted from [48]; check Fig. 15)
+  delta0: { value: 480, unit: "W", flag: "printed" }
+  delta1: { value: -3073, unit: "W/(m^3/s)", flag: "printed" }
+  delta2: { value: 6031, unit: "W/(m^3/s)^2", flag: "printed" }
+  unit_test_fig15:
+    at_0_28: { expected_w: 92, exact_formula_w: 92.39, flag: "printed" }
+    at_0_50: { expected_w: 451, exact_formula_w: 451.25, flag: "printed" }
+    at_0_75: { expected_w: 1568, exact_formula_w: 1567.69, flag: "printed" }
+    at_1_00: { expected_w: 3438, exact_formula_w: 3438.00, flag: "printed" }
+    at_1_20: { expected_w: 5477, exact_formula_w: 5477.04, flag: "printed" }
+
+cop_model_eq6: # Table III (adopted from [47])
+  alpha0: { value: 0.458, unit: "-", flag: "printed" }
+  alpha1: { value: 0.0008, unit: "degC^-1", flag: "printed" }
+  alpha2: { value: 0.0068, unit: "degC^-2", flag: "printed" }
+
+rack_thermal_model_eqs1_5: # Adapted from Liu et al. [44]; values not printed in paper
+  air_density_rho: { value: null, unit: "kg/m^3", flag: "missing" }
+  air_heat_capacity_cp: { value: null, unit: "J/(kg*K)", flag: "missing" }
+  cold_zone_volume_Vc: { value: null, unit: "m^3", flag: "missing" }
+  hot_zone_volume_Vh: { value: null, unit: "m^3", flag: "missing" }
+  server_thermal_cap_Cth: { value: null, unit: "J/K", flag: "missing" }
+  leakage_flow_Phi_L: { value: null, unit: "m^3/s", flag: "missing" }
+  server_fan_flow_Phi_s: { value: null, unit: "m^3/s", flag: "missing" }
+  coupling_flows_Phi_OC_OH: { value: null, unit: "m^3/s", flag: "missing" }
+  distance_weights_bi: { value: null, unit: "-", flag: "missing" }
+  gpus_per_server_m: { value: 8, unit: "GPUs", flag: "printed_sec_v_a" }
+  servers_per_rack_N_fig9: { value: 10, unit: "servers", flag: "printed_app_a" }
+
+control_params_table_ix:
+  T_S: { value: 30, unit: "s", flag: "printed" }
+  N_p: { value: 2, unit: "-", flag: "printed" }
+  theta_RCU_min: { value: 20, unit: "degC", flag: "printed" }
+  theta_RCU_max: { value: 24, unit: "degC", flag: "printed" }
+  Phi_RCU_min: { value: 0.28, unit: "m^3/s", flag: "printed" }
+  Phi_RCU_max: { value: 1.2, unit: "m^3/s", flag: "printed" }
+  theta_ret_max: { value: 50, unit: "degC", flag: "printed" }
+  theta_c_max: { value: 27, unit: "degC", flag: "printed" }
+  theta_GPU_max: { value: 50, unit: "degC", flag: "printed" }
+  pid_Kp: { value: 4.5, unit: "-", flag: "printed" }
+  pid_Ki: { value: 0.18, unit: "-", flag: "printed" }
+  pid_Kd: { value: 0.1, unit: "-", flag: "printed" }
+  cooling_control_period_text: { value: 60, unit: "s", flag: "printed_sec_iv_vs_TS_30s" }
+
+dvfs_and_tp_control:
+  freq_set_mhz: { value: [1000, 1200, 1380, 1450, 1500], unit: "MHz", flag: "printed" }
+  tp_modes: { value: [2, 4, 8], unit: "GPUs", flag: "printed" }
+  cluster_period_min: { value: 30, unit: "min", flag: "printed" }
+  tp_window_min: { value: 5, unit: "min", flag: "printed" }
+  G_max: { value: null, unit: "GPUs", flag: "missing" }
+  lat_max_S_s: { value: null, unit: "s", flag: "missing" }
+  lat_max_M_s: { value: null, unit: "s", flag: "missing" }
+  lat_max_L_s: { value: null, unit: "s", flag: "missing" }
+  server_capacity_C8_30min: { value: null, unit: "tokens/30min", flag: "missing" }
+
+lstm_forecaster_table_v:
+  dataset: { value: "Azure LLM inference trace 2024", flag: "printed" }
+  split: { train: 0.80, val: 0.10, test: 0.10, flag: "printed" }
+  layers: { value: 2, flag: "printed" }
+  hidden_units: { value: 128, flag: "printed" }
+  lookback_steps: { value: 4, note: "2 h at 30-min bins", flag: "printed" }
+  horizon_steps: { value: 1, note: "next 30-min interval", flag: "printed" }
+  lr: { value: 0.001, flag: "printed" }
+  optimizer: { value: "Adam", flag: "printed" }
+  epochs: { value: 8, flag: "printed" }
+  batch_size: { value: null, flag: "missing" }
+  loss: { value: null, flag: "missing" }
+  targets_sec_iii_d:
+    nmse: { value: 0.0392, flag: "printed" }
+    nmae: { value: 0.0353, flag: "printed" }
+    mape_pct: { value: 4.0, note: "approximately 4%", flag: "printed" }
+
+distilbert_classifier_tables_vii_viii:
+  split: { train: 0.80, val: 0.10, test: 0.10, flag: "printed" }
+  model: { value: "DistilBERT", note: "cased vs uncased unspecified", flag: "printed" }
+  epochs: { value: 6, flag: "printed" }
+  lr: { value: 2.0e-5, flag: "printed" }
+  input_feature: { value: "context_token_length_only", flag: "printed" }
+  label_rule: { value: "max(class(context), class(generated))", flag: "printed" }
+  thresholds:
+    S: { context: [0, 256], generated: [0, 100], closed: "[a, b)", flag: "printed" }
+    M: { context: [256, 1024], generated: [100, 350], closed: "[a, b)", flag: "printed" }
+    L: { context: [1024, 8192], generated: [350, null], closed: "[a, b)", flag: "printed" }
+  target_mix_pct: { S: 3.6, M: 39.2, L: 57.2, flag: "printed" }
+  targets_sec_v_a:
+    overall_acc_pct: { value: 91.0, flag: "printed" }
+    per_class_acc_pct: { S: 51.4, M: 94.5, L: 91.0, flag: "printed" }
+    latency_ms_per_req: { value: 7.48, flag: "printed" }
+
+sensitivity_targets_sec_v_d:
+  misclass_rate: 0.09
+  overest_multiplier: 2.0      # 03:00-04:00
+  underest_multiplier: 0.5     # 21:00-22:00
+  total_energy_delta_pct: 5.0
+  p99_overest_delta_pct: -14.7
+  p99_underest_delta_pct: 20.0
+  mean_gpu_temp_delta_pct: 0.09
+  peak_gpu_temp_undist_c: 47.92
+  peak_gpu_temp_dist_c: 48.12
+  peak_gpu_temp_delta_pct: 0.40
+  mpc_vs_pid_cooling_saving_pct: 28.0

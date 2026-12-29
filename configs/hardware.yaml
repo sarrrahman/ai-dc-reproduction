@@ -1,0 +1,43 @@
+# Local single-GPU testbed (RTX 5060 Ti 16 GB + Ryzen 7 7700 + Radeon iGPU)
+# Populate TBD fields during Week 1 PC checks before Week 2 profiling.
+
+host:
+  os: "Windows (host) + WSL2 Ubuntu (serving/training)"
+  cpu: "AMD Ryzen 7 7700 (8C/16T, 65 W shared package w/ iGPU)"
+  igpu_display: "Radeon (2 CUs, display only; BIOS UMA = Auto or 512MB-2GB)"
+  ram_gb: null              # TBD
+  ssd_free_gb: null         # TBD
+  windows_build: null       # TBD
+  room_temp_c: null         # TBD
+  fan_curve_setting: null   # TBD (lock fixed curve for all profiling runs)
+
+gpu:
+  model: "NVIDIA GeForce RTX 5060 Ti 16 GB"
+  compute_capability: [12, 0]   # sm_120
+  driver_version: null          # TBD (Windows nvidia-smi)
+  cuda_version: null            # TBD (Windows nvidia-smi)
+  display_processes: 0          # Must verify = 0 via nvidia-smi
+  clock_lock_supported: null    # TBD (Windows Admin: nvidia-smi -lgc/-rgc)
+  clock_switch_time_ms: null    # TBD (compare vs Table X ~50 ms)
+  fallback_power_limit_w: null  # TBD (nvidia-smi -pl <watts> if -lgc fails)
+  locked_clock_set_mhz: []      # TBD (pick 5 levels from SUPPORTED_CLOCKS)
+  temp_limit_c: null            # TBD (desktop-cooler envelope)
+
+serving:
+  engine: "vLLM (WSL2)"
+  vllm_version: null            # TBD
+  model_primary: "RedHatAI/Qwen2.5-7B-Instruct-FP8-dynamic"
+  model_fallback: null          # TBD: AWQ + Marlin kernel if FP8 fails on sm_120
+  context_cap_tokens: 4096      # Confirm vs. chosen model max_model_len and Table VIII (8,191)
+  attention_backend: null       # TBD (verify sm_120 compatibility)
+
+classifier_runtime:
+  train_device: "RTX 5060 Ti (WSL2, before profiling)"
+  infer_device: "Ryzen 7 7700 CPU (ONNX Runtime INT8)"
+  distilbert_variant: "distilbert-base-uncased"  # Log choice in Gap Log (unspecified in paper)
+
+scaling_to_rack:
+  gpus_per_server: 8
+  servers_per_rack: 10          # Matches Fig. 9
+  latency_factor_k: null        # TBD after TP=1 profiling
+  tp_lookup_ratios_from_table_iv: true
