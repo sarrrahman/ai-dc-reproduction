@@ -1,0 +1,2 @@
+bins,servers,racks,comp_wh_per_gpu,cool_wh_per_gpu,mean_gpu_power_w,mean_gpu_temp_c,max_gpu_temp_c,bins_over_limit_pct,mean_latency_s
+48,14,2,5175.8,1984.3,215.7,49.96,51.39,37.5,0.266

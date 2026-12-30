@@ -1,0 +1,11 @@
+seeds: [0, 1, 2, 3, 4]
+bin_minutes: 30
+static_baseline:
+  eval_day_start: "2024-05-16T00:00:00Z"   # 48 bins outside train (12 h val, 12 h test)
+  eval_hours: 24
+  peak_servers: 14          # our assumption, read from Fig. 3(b); the trace is scaled to this
+  fixed_freq_mhz: 1500.0
+  supply_temp_c: 24.0       # our placeholder
+  airflow_m3s: 0.80         # our placeholder
+  servers_per_rack: 10
+  gpus_per_server: 8

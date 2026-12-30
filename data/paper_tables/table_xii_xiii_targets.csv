@@ -1,0 +1,4 @@
+system,comp_wh_per_gpu,cool_wh_per_gpu,total_wh_per_gpu,avg_temp_c,avg_latency_s
+Baseline,54.8,36.99,91.79,50.1,2.31
+DynamoLLM,38.7,36.99,75.69,47.6,3.70
+Proposed,41.6,25.40,67.00,41.6,2.28
